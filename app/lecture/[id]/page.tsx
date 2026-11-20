@@ -134,7 +134,7 @@ export default function LecturePage() {
       {lecture.body && <LectureBody body={lecture.body} />}
 
       <p className={`spots ${full ? 'full' : ''}`} style={{ textAlign: 'left' }}>
-        {full ? 'Full' : `${spotsLeft} / ${lecture.capacity} seats left`}
+        {full ? 'Full' : `${spotsLeft} ${spotsLeft === 1 ? 'seat' : 'seats'} available`}
       </p>
 
       {full ? (

@@ -1,7 +1,6 @@
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import Link from 'next/link';
 import NavTabs from '../components/NavTabs';
-import { lectureSeats } from '@/lib/lectureSeats';
 
 export const revalidate = 0; // always fresh seat counts
 
@@ -15,7 +14,7 @@ function formatDate(dateStr: string) {
 export default async function LecturesPage() {
   const { data: lectures } = await supabaseAdmin
     .from('lectures')
-    .select('*') // '*' so the page still works before display_taken_seats exists
+    .select('id, title, event_date, event_time, description, capacity, reserved_seats')
     .order('event_date', { ascending: true });
 
   // Count paid registrations for each lecture
@@ -27,7 +26,7 @@ export default async function LecturesPage() {
         .eq('lecture_id', lecture.id)
         .eq('status', 'paid');
       const taken = count || 0;
-      return { ...lecture, spotsLeft: lectureSeats(lecture, taken).shownLeft };
+      return { ...lecture, spotsLeft: lecture.capacity - (lecture.reserved_seats || 0) - taken };
     })
   );
 
@@ -68,7 +67,7 @@ export default async function LecturesPage() {
                 {lecture.description && <div className="book-desc">{lecture.description}</div>}
               </div>
               <div className={`spots ${full ? 'full' : low ? 'low' : 'ok'}`}>
-                {full ? 'Full' : `${lecture.spotsLeft} / ${lecture.capacity} left`}
+                {full ? 'Full' : `${lecture.spotsLeft} ${lecture.spotsLeft === 1 ? 'seat' : 'seats'} available`}
               </div>
             </Link>
           );
