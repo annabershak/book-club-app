@@ -9,7 +9,7 @@ select
   '2026-12-04',
   '18:00',
   'Reading Between the Lines: The Art of Literary Interpretation',
-  $$🎙️ meet your speaker: Alla, a master's student in english studies, a teacher with six years of experience, and a short-story writer herself.$$,
+  $$🎙️ meet your speaker: Alla @amourliar, an english teacher with six years of experience, a master’s student in english studies and a short-story writer herself ✍️$$,
   $$#3
 
 What does it really mean to understand a literary text? Is it enough to follow the plot, recognise a metaphor, or identify a symbol? In this lecture, we will explore how to read literature like a literary scholar: looking beyond the obvious, questioning what the text says and what it leaves unsaid, recognising patterns and contradictions, and uncovering meanings that are not immediately apparent.
