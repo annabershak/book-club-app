@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { lectureSeats } from '@/lib/lectureSeats';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
-async function getSpotsLeft(lecture: any) {
+async function getSeats(lecture: any) {
   const { count } = await supabaseAdmin
     .from('registrations')
     .select('id', { count: 'exact', head: true })
     .eq('lecture_id', lecture.id)
     .eq('status', 'paid');
-  return lecture.capacity - (lecture.reserved_seats || 0) - (count || 0);
+  return lectureSeats(lecture, count || 0);
 }
 
 // GET /api/lecture-checkout?lecture_id=... -> данные лекции + сколько мест осталось
@@ -26,8 +27,8 @@ export async function GET(req: NextRequest) {
 
   if (error || !lecture) return NextResponse.json({ error: 'Lecture not found' }, { status: 404 });
 
-  const spotsLeft = await getSpotsLeft(lecture);
-  return NextResponse.json({ lecture, spotsLeft });
+  const { shownLeft } = await getSeats(lecture);
+  return NextResponse.json({ lecture, spotsLeft: shownLeft });
 }
 
 // POST /api/lecture-checkout -> создаёт pending-регистрацию и Stripe checkout сессию
@@ -48,8 +49,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Lecture not found' }, { status: 404 });
   }
 
-  const spotsLeft = await getSpotsLeft(lecture);
-  if (spotsLeft <= 0) {
+  const { realLeft } = await getSeats(lecture);
+  if (realLeft <= 0) {
     return NextResponse.json({ error: 'No seats left' }, { status: 400 });
   }
 
