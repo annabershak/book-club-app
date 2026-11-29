@@ -20,6 +20,6 @@ The aim is to move beyond simply reading a story and begin asking the questions 
   'Careteria, München',
   'https://maps.app.goo.gl/k1GGd4tFnwgVTQC88',
   25,
-  0,
+  2,
   1000
 where not exists (select 1 from lectures where event_date = '2026-12-04');
