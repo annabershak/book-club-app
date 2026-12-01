@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
-import { sendDidionAnnouncementEmail } from '@/lib/mailer';
+import { sendErnauxAnnouncementEmail } from '@/lib/mailer';
 
 // One-off: sends the venue/time announcement to everyone who paid for
-// the Nov 14, 2026 book club meetup (The Year of Magical Thinking). Safe to remove after use.
+// the Dec 5, 2026 book club meetup (Simple Passion / Happening). Safe to remove after use.
 export async function POST(req: NextRequest) {
   const cookie = req.cookies.get('admin_auth')?.value;
   if (!cookie || cookie !== process.env.ADMIN_PASSWORD) {
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const { data: book, error: bookError } = await supabaseAdmin
     .from('books')
     .select('*')
-    .eq('event_date', '2026-11-14')
+    .eq('event_date', '2026-12-05')
     .single();
 
   if (bookError || !book) {
@@ -31,11 +31,11 @@ export async function POST(req: NextRequest) {
   }
 
   const details = {
-    date: 'November 14, 2026',
-    time: '14:00',
-    venue: 'Story Café',
-    address: 'Augustenstraße 29, 80333 München-Maxvorstadt',
-    mapUrl: 'https://maps.app.goo.gl/CZcGHEko9WxuCh939',
+    date: 'December 5, 2026',
+    time: '15:00',
+    venue: 'Cafe DEDE',
+    address: 'Liebigstraße 8, 80538 München',
+    mapUrl: 'https://maps.app.goo.gl/z2wMz38Ni4P828fDA',
   };
 
   let sent = 0;
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
 
   for (const registration of registrations || []) {
     try {
-      await sendDidionAnnouncementEmail(registration, book, details);
+      await sendErnauxAnnouncementEmail(registration, book, details);
       sent++;
     } catch (err) {
       failed.push(registration.email);

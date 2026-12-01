@@ -11,8 +11,8 @@ export default function AdminPage() {
   const [registrations, setRegistrations] = useState<any[]>([]);
   const [resending, setResending] = useState<string | null>(null);
   const [resendResult, setResendResult] = useState<{ id: string; ok: boolean } | null>(null);
-  const [announcingDidion, setAnnouncingDidion] = useState(false);
-  const [announceDidionResult, setAnnounceDidionResult] = useState<{ sent: number; failed: string[] } | string | null>(null);
+  const [announcingErnaux, setAnnouncingErnaux] = useState(false);
+  const [announceErnauxResult, setAnnounceErnauxResult] = useState<{ sent: number; failed: string[] } | string | null>(null);
 
   async function loadData() {
     const res = await fetch('/api/admin-data');
@@ -63,13 +63,13 @@ export default function AdminPage() {
     setResendResult({ id: registrationId, ok: res.ok });
   }
 
-  async function handleAnnounceDidion() {
-    setAnnouncingDidion(true);
-    setAnnounceDidionResult(null);
-    const res = await fetch('/api/admin-announce-didion', { method: 'POST' });
+  async function handleAnnounceErnaux() {
+    setAnnouncingErnaux(true);
+    setAnnounceErnauxResult(null);
+    const res = await fetch('/api/admin-announce-ernaux', { method: 'POST' });
     const data = await res.json();
-    setAnnouncingDidion(false);
-    setAnnounceDidionResult(res.ok ? data : data.error || 'Failed to send');
+    setAnnouncingErnaux(false);
+    setAnnounceErnauxResult(res.ok ? data : data.error || 'Failed to send');
   }
 
   if (!authed) {
@@ -94,15 +94,15 @@ export default function AdminPage() {
     <div className="container">
       <h1>Admin</h1>
 
-      <h2>One-off: Nov 14 meetup announcement (The Year of Magical Thinking)</h2>
-      <button type="button" disabled={announcingDidion} onClick={handleAnnounceDidion}>
-        {announcingDidion ? 'Sending...' : 'Send Year of Magical Thinking meetup announcement'}
+      <h2>One-off: Dec 5 meetup announcement (Simple Passion / Happening)</h2>
+      <button type="button" disabled={announcingErnaux} onClick={handleAnnounceErnaux}>
+        {announcingErnaux ? 'Sending...' : 'Send Simple Passion / Happening meetup announcement'}
       </button>
-      {announceDidionResult && (
+      {announceErnauxResult && (
         <p style={{ fontSize: 13, marginTop: 12 }}>
-          {typeof announceDidionResult === 'string'
-            ? announceDidionResult
-            : `Sent: ${announceDidionResult.sent}${announceDidionResult.failed.length ? `, failed: ${announceDidionResult.failed.join(', ')}` : ''}`}
+          {typeof announceErnauxResult === 'string'
+            ? announceErnauxResult
+            : `Sent: ${announceErnauxResult.sent}${announceErnauxResult.failed.length ? `, failed: ${announceErnauxResult.failed.join(', ')}` : ''}`}
         </p>
       )}
 

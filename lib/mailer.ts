@@ -36,7 +36,7 @@ export async function sendConfirmationEmail(registration: any, book: any) {
   });
 }
 
-export async function sendDidionAnnouncementEmail(
+export async function sendErnauxAnnouncementEmail(
   registration: any,
   book: any,
   details: { date: string; time: string; venue: string; address: string; mapUrl: string }
