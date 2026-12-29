@@ -52,7 +52,7 @@ export default async function HomePage() {
 
       <details className="season-note">
         <summary>
-          <h2>2027: contemporary world literature, 1950 to now</h2>
+          <h2>2027 plan: contemporary world literature, 1950 to now</h2>
         </summary>
         <p>
           this year we want to get to know contemporary world literature, or at least take a first
