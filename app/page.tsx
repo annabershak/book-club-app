@@ -50,6 +50,24 @@ export default async function HomePage() {
         a small, informal book club. pick a book below to reserve your seat.
       </p>
 
+      <section className="season-note" aria-labelledby="season-2027">
+        <h2 id="season-2027">2027: Around the World in 16 Books</h2>
+        <p>
+          In 2027 we're reading contemporary world literature, from 1950 to today. Our route runs
+          from west to east: we start in the United States and travel through South America, Africa,
+          Europe, the Balkans, Turkey and Central Asia, ending the year in Taiwan.
+        </p>
+        <p>
+          We'll read Toni Morrison, Clarice Lispector, J. M. Coetzee and Orhan Pamuk alongside
+          writers you may not have come across yet. Most of the books are short, and we picked each
+          one because it gives us something to talk about.
+        </p>
+        <p>
+          We meet every three weeks on a Saturday, with one book per meeting. Come to one or join us
+          for the whole journey. All you need to do is read the book and bring an opinion.
+        </p>
+      </section>
+
       <div className="book-list">
         {upcoming.map((book, i) => {
           const full = book.spotsLeft <= 0;
