@@ -8,14 +8,19 @@ select
   'Sula',
   '2027-02-06',
   'Two girls grow up inseparable in a Black neighborhood in Ohio, until one leaves, the other stays, and a betrayal tests what they were to each other. By Toni Morrison.',
-  'https://covers.openlibrary.org/b/id/8384008-L.jpg',
+  'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1632284105i/11347.jpg',
   12,
   500
 where not exists (
   select 1 from books where event_date = '2027-02-06'
 );
 
+-- Если встреча уже была добавлена со старой обложкой, меняет обложку на новую
+update books
+set cover_url = 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1632284105i/11347.jpg'
+where event_date = '2027-02-06' and title = 'Sula';
+
 -- Проверка: должна быть одна строка
-select id, title, event_date, capacity, price_cents
+select id, title, event_date, cover_url, capacity, price_cents
 from books
 where event_date = '2027-02-06';
