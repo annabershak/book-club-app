@@ -69,7 +69,6 @@ export default async function HomePage() {
           we meet every three weeks on a saturday to talk about one book. you don't need a
           background in literature, just curiosity and the time to read.
         </p>
-        <p>we start on 6 february with sula by Toni Morrison.</p>
       </details>
 
       <div className="book-list">
