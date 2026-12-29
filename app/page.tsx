@@ -50,23 +50,27 @@ export default async function HomePage() {
         a small, informal book club. pick a book below to reserve your seat.
       </p>
 
-      <section className="season-note" aria-labelledby="season-2027">
-        <h2 id="season-2027">2027: Around the World in 16 Books</h2>
+      <details className="season-note">
+        <summary>
+          <h2>2027: contemporary world literature, 1950 to now</h2>
+        </summary>
         <p>
-          In 2027 we're reading contemporary world literature, from 1950 to today. Our route runs
-          from west to east: we start in the United States and travel through South America, Africa,
-          Europe, the Balkans, Turkey and Central Asia, ending the year in Taiwan.
+          this year we want to get to know contemporary world literature, or at least take a first
+          real step into it. we're reading books written from 1950 to today, a period when voices
+          from every part of the world changed what a novel could be.
         </p>
         <p>
-          We'll read Toni Morrison, Clarice Lispector, J. M. Coetzee and Orhan Pamuk alongside
-          writers you may not have come across yet. Most of the books are short, and we picked each
-          one because it gives us something to talk about.
+          we begin in north america and move on through latin america, africa, europe and turkey,
+          with more of the world to follow. along the way we'll read Toni Morrison, Clarice
+          Lispector, J. M. Coetzee and Orhan Pamuk, as well as writers you may be discovering for
+          the first time.
         </p>
         <p>
-          We meet every three weeks on a Saturday, with one book per meeting. Come to one or join us
-          for the whole journey. All you need to do is read the book and bring an opinion.
+          we meet every three weeks on a saturday to talk about one book. you don't need a
+          background in literature, just curiosity and the time to read.
         </p>
-      </section>
+        <p>we start on 6 february with sula by Toni Morrison.</p>
+      </details>
 
       <div className="book-list">
         {upcoming.map((book, i) => {
